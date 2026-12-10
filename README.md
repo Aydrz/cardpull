@@ -16,7 +16,19 @@
   <img src="https://img.shields.io/badge/Distribusi-Single%20EXE%20(Offline)-15803d?style=flat-square" alt="Single EXE Offline" />
 </p>
 
+<p align="center">
+  <a href="https://github.com/Aydrz/auto-copy-public/releases/latest">
+    <img src="https://img.shields.io/badge/Unduh-AutoCopy.exe%20v1.0.0-1e6bf1?style=for-the-badge" alt="Unduh AutoCopy.exe v1.0.0" />
+  </a>
+</p>
+
 ---
+
+## Unduh dan jalankan
+
+1. Buka halaman [Releases terbaru](https://github.com/Aydrz/auto-copy-public/releases/latest) dan unduh `AutoCopy.exe` (single-file portable untuk Windows 10/11 x64, tanpa instalasi dan tanpa file DLL tambahan).
+2. Jalankan `AutoCopy.exe`. Jika Microsoft Defender SmartScreen muncul karena biner belum bertanda tangan sertifikat komersial, pilih **More info** lalu **Run anyway**, atau bangun langsung dari kode sumber di bagian bawah.
+3. Opsional: cocokkan integritas berkas dengan `SHA256SUMS.txt` di halaman rilis melalui PowerShell (`Get-FileHash .\AutoCopy.exe -Algorithm SHA256`).
 
 ## Tampilan aplikasi
 
