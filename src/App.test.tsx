@@ -133,7 +133,7 @@ const mockPlan = {
   enough_space: true,
 };
 
-describe("Auto Copy App", () => {
+describe("CardPull App", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(api.getConfig).mockResolvedValue(mockConfig);

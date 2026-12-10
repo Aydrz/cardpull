@@ -32,7 +32,7 @@ function applyDocumentTheme(theme: "light" | "dark") {
     meta.setAttribute("content", theme);
   }
   try {
-    localStorage.setItem("autocopy-theme", theme);
+    localStorage.setItem("cardpull-theme", theme);
   } catch {
     // Storage may be blocked in sandboxed preview environments.
   }
@@ -504,7 +504,7 @@ export function App() {
       setConfig(configRef.current);
       setSettingsStatus(
         saved
-          ? "Auto Copy akan jalan saat Windows menyala."
+          ? "CardPull akan jalan saat Windows menyala."
           : "Startup otomatis dinonaktifkan."
       );
     } catch (err) {
@@ -543,7 +543,7 @@ export function App() {
             color: "var(--warn)",
           }}
         >
-          Mode pratinjau browser aktif. Jalankan AutoCopy.exe untuk deteksi SD Card dan salin berkas nyata.
+          Mode pratinjau browser aktif. Jalankan CardPull.exe untuk deteksi SD Card dan salin berkas nyata.
         </div>
       )}
 

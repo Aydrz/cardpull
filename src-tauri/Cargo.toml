@@ -1,18 +1,18 @@
 [package]
-name = "autocopy"
+name = "cardpull"
 version = "1.0.0"
-description = "Auto Copy - Otomasi Salin dan Pilah SD Card Liputan"
+description = "CardPull - Otomasi Salin dan Pilah SD Card Acara"
 authors = ["Aydrz"]
 edition = "2021"
 
 [lib]
-name = "autocopy_lib"
+name = "cardpull_lib"
 crate-type = ["rlib"]
 test = false
 doctest = false
 
 [[bin]]
-name = "AutoCopy"
+name = "CardPull"
 path = "src/main.rs"
 test = false
 
@@ -24,7 +24,7 @@ custom-protocol = ["tauri/custom-protocol"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-autocopy-core = { path = "../crates/autocopy-core" }
+cardpull-core = { path = "../crates/autocopy-core" }
 tauri = { version = "2", features = ["tray-icon", "image-png"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

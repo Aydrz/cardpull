@@ -1,9 +1,9 @@
 [package]
-name = "autocopy-core"
+name = "cardpull-core"
 version = "1.0.0"
 edition = "2021"
 authors = ["Aydrz"]
-description = "Core media scanner, planner, safe copier, and Windows drive helper for Auto Copy"
+description = "Core media scanner, planner, safe copier, and Windows drive helper for CardPull"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }

@@ -10,6 +10,7 @@ src-tauri/gen/
 .env.*
 *.log
 *.tmp
+*.cardpull.tmp
 *.autocopy.tmp
 
 # Local scratch & OS junk

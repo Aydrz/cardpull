@@ -283,7 +283,7 @@ mod tests {
 
     #[test]
     fn returns_error_for_nonexistent_source_path() {
-        let missing = Path::new("Z:\\__definitely_nonexistent_autocopy_path__");
+        let missing = Path::new("Z:\\__definitely_nonexistent_cardpull_path__");
         let err = scan_source(missing).unwrap_err();
         assert!(err.contains("tidak ditemukan"));
     }

@@ -1,15 +1,15 @@
 use crate::state::AppState;
-use autocopy_core::config::{
+use cardpull_core::config::{
     append_history, clear_history as core_clear_history, load_config, load_history, save_config,
 };
-use autocopy_core::copier::execute_copy_plan;
-use autocopy_core::models::{
+use cardpull_core::copier::execute_copy_plan;
+use cardpull_core::models::{
     AppConfig, CopyOptions, CopyPlan, CopyResult, DriveInfo, HistoryEntry, PlanRequest,
     ScanSummary,
 };
-use autocopy_core::planner::build_copy_plan as core_build_copy_plan;
-use autocopy_core::scanner::scan_source as core_scan_source;
-use autocopy_core::win_drives::{
+use cardpull_core::planner::build_copy_plan as core_build_copy_plan;
+use cardpull_core::scanner::scan_source as core_scan_source;
+use cardpull_core::win_drives::{
     eject_removable_drive, get_windows_autostart, list_removable_drives as core_list_drives,
     normalize_drive_letter, set_windows_autostart,
 };

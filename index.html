@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <title>Auto Copy</title>
+    <title>CardPull</title>
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem("autocopy-theme");
+          var saved = localStorage.getItem("cardpull-theme") || localStorage.getItem("autocopy-theme");
           if (saved === "dark" || saved === "light") {
             document.documentElement.dataset.theme = saved;
             var meta = document.querySelector('meta[name="color-scheme"]');

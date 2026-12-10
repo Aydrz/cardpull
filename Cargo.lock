@@ -258,33 +258,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
-name = "autocopy"
-version = "1.0.0"
-dependencies = [
- "autocopy-core",
- "chrono",
- "rfd",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "autocopy-core"
-version = "1.0.0"
-dependencies = [
- "chrono",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "walkdir",
- "windows-sys 0.61.2",
-]
-
-[[package]]
 name = "base64"
 version = "0.21.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -476,6 +449,33 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bbbad30e4b4c14a39e3cc8aed085a12a327257c316619c93581e017bc52be591"
 dependencies = [
  "serde_core",
+]
+
+[[package]]
+name = "cardpull"
+version = "1.0.0"
+dependencies = [
+ "cardpull-core",
+ "chrono",
+ "rfd",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "cardpull-core"
+version = "1.0.0"
+dependencies = [
+ "chrono",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "walkdir",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Auto Copy",
+  "productName": "CardPull",
   "version": "1.0.0",
-  "identifier": "io.github.aydrz.autocopy",
+  "identifier": "io.github.aydrz.cardpull",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1425",

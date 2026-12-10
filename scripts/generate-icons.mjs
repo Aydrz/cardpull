@@ -3,7 +3,7 @@ import path from "node:path";
 import { Resvg } from "@resvg/resvg-js";
 
 const rootDir = process.cwd();
-const svgPath = path.join(rootDir, "src", "assets", "autocopy-logo.svg");
+const svgPath = path.join(rootDir, "src", "assets", "cardpull-logo.svg");
 const iconsDir = path.join(rootDir, "src-tauri", "icons");
 const publicDir = path.join(rootDir, "public");
 
@@ -64,5 +64,5 @@ fs.writeFileSync(
     { size: 256, png: png256 },
   ])
 );
-fs.copyFileSync(svgPath, path.join(publicDir, "autocopy-logo.svg"));
-console.log("Generated Auto Copy icons in src-tauri/icons/ and public/autocopy-logo.svg");
+fs.copyFileSync(svgPath, path.join(publicDir, "cardpull-logo.svg"));
+console.log("Generated CardPull icons in src-tauri/icons/ and public/cardpull-logo.svg");

@@ -22,7 +22,7 @@ fn acquire_single_instance_or_focus() -> Option<*mut core::ffi::c_void> {
     use windows_sys::Win32::System::Threading::CreateMutexW;
     use windows_sys::Win32::UI::WindowsAndMessaging::{FindWindowW, PostMessageW};
 
-    let mutex_name: Vec<u16> = OsStr::new("Local\\AutoCopySingleInstanceMutex")
+    let mutex_name: Vec<u16> = OsStr::new("Local\\CardPullSingleInstanceMutex")
         .encode_wide()
         .chain(std::iter::once(0))
         .collect();
@@ -64,7 +64,7 @@ pub fn run() {
         .setup(move |app| {
             let window =
                 WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
-                    .title("Auto Copy")
+                    .title("CardPull")
                     .inner_size(940.0, 640.0)
                     .min_inner_size(780.0, 560.0)
                     .resizable(true)
@@ -79,7 +79,7 @@ pub fn run() {
                 }
             });
 
-            let show_item = MenuItem::with_id(app, "show", "Buka Auto Copy", true, None::<&str>)?;
+            let show_item = MenuItem::with_id(app, "show", "Buka CardPull", true, None::<&str>)?;
             let pause_item = MenuItem::with_id(app, "pause", "Jeda Deteksi", true, None::<&str>)?;
             let quit_item = MenuItem::with_id(app, "quit", "Keluar", true, None::<&str>)?;
 
@@ -94,7 +94,7 @@ pub fn run() {
 
             let mut tray_builder = TrayIconBuilder::new()
                 .menu(&menu)
-                .tooltip("Auto Copy - Siaga SD Card")
+                .tooltip("CardPull - Siaga SD Card")
                 .show_menu_on_left_click(false)
                 .on_tray_icon_event(|tray, event| {
                     if let TrayIconEvent::Click {
@@ -173,7 +173,7 @@ pub fn run() {
             commands::set_autostart,
         ])
         .build(tauri::generate_context!())
-        .expect("gagal membangun aplikasi Auto Copy")
+        .expect("gagal membangun aplikasi CardPull")
         .run(|app_handle, event| {
             if let tauri::RunEvent::Exit = event {
                 if let Some(state) = app_handle.try_state::<AppState>() {

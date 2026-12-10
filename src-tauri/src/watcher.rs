@@ -1,13 +1,13 @@
 use crate::state::AppState;
-use autocopy_core::config::load_config;
-use autocopy_core::win_drives::{get_logical_drives_mask, list_removable_drives};
+use cardpull_core::config::load_config;
+use cardpull_core::win_drives::{get_logical_drives_mask, list_removable_drives};
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, Condvar, Mutex};
 use std::thread;
 use std::time::Duration;
 use tauri::{AppHandle, Emitter, Manager};
 
-pub const WATCHER_WINDOW_CLASS: &str = "AutoCopyDeviceWatcherWnd";
+pub const WATCHER_WINDOW_CLASS: &str = "CardPullDeviceWatcherWnd";
 pub const WM_APP_FOCUS_EXISTING: u32 = 0x8000 + 1;
 
 pub fn show_and_focus_main_window(app: &AppHandle) {

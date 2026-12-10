@@ -65,7 +65,7 @@ static BOOL CALLBACK init_webview2_loader(PINIT_ONCE once, PVOID param, PVOID *c
     wchar_t dll_path[MAX_PATH];
     wchar_t tmp_path[MAX_PATH];
 
-    _snwprintf(app_dir, MAX_PATH, L"%ls\\AutoCopy", base_dir);
+    _snwprintf(app_dir, MAX_PATH, L"%ls\\CardPull", base_dir);
     app_dir[MAX_PATH - 1] = L'\0';
     CreateDirectoryW(app_dir, NULL);
 

@@ -8,10 +8,28 @@ pub fn default_app_data_dir() -> PathBuf {
     if let Ok(appdata) = env::var("APPDATA") {
         let trimmed = appdata.trim();
         if !trimmed.is_empty() {
-            return PathBuf::from(trimmed).join("AutoCopy");
+            let target = PathBuf::from(trimmed).join("CardPull");
+            let legacy = PathBuf::from(trimmed).join("AutoCopy");
+            migrate_legacy_files_if_needed(&legacy, &target);
+            return target;
         }
     }
-    PathBuf::from(".autocopy-data")
+    PathBuf::from(".cardpull-data")
+}
+
+fn migrate_legacy_files_if_needed(legacy_dir: &Path, target_dir: &Path) {
+    if !legacy_dir.exists() {
+        return;
+    }
+    for name in ["config.json", "history.json"] {
+        let src = legacy_dir.join(name);
+        let dst = target_dir.join(name);
+        if src.exists() && !dst.exists() {
+            if fs::create_dir_all(target_dir).is_ok() {
+                let _ = fs::copy(&src, &dst);
+            }
+        }
+    }
 }
 
 fn write_json_atomic<T: serde::Serialize>(path: &Path, value: &T) -> Result<(), String> {
@@ -178,5 +196,29 @@ mod tests {
 
         clear_history(&hist_path).unwrap();
         assert!(load_history(&hist_path).is_empty());
+    }
+
+    #[test]
+    fn migrates_legacy_autocopy_data_dir_once_without_overwriting_existing() {
+        let dir = tempdir().unwrap();
+        let legacy = dir.path().join("AutoCopy");
+        let target = dir.path().join("CardPull");
+        fs::create_dir_all(&legacy).unwrap();
+        fs::write(legacy.join("config.json"), r#"{"theme":"dark"}"#).unwrap();
+        fs::write(legacy.join("history.json"), "[]").unwrap();
+
+        migrate_legacy_files_if_needed(&legacy, &target);
+        assert_eq!(
+            fs::read_to_string(target.join("config.json")).unwrap(),
+            r#"{"theme":"dark"}"#
+        );
+        assert!(target.join("history.json").exists());
+
+        fs::write(target.join("config.json"), r#"{"theme":"light"}"#).unwrap();
+        migrate_legacy_files_if_needed(&legacy, &target);
+        assert_eq!(
+            fs::read_to_string(target.join("config.json")).unwrap(),
+            r#"{"theme":"light"}"#
+        );
     }
 }

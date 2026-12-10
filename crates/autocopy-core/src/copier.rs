@@ -72,7 +72,7 @@ where
     }
 
     let mut tmp_os = dest.as_os_str().to_os_string();
-    tmp_os.push(".autocopy.tmp");
+    tmp_os.push(".cardpull.tmp");
     let tmp_path = PathBuf::from(tmp_os);
 
     let mut writer = match File::create(&tmp_path) {
@@ -615,7 +615,7 @@ mod tests {
         assert_eq!(res.total_copied_bytes, 1024);
         assert!(dest.path().join("Acara Utama/Foto/ONE.JPG").exists());
         assert!(!dest.path().join("Acara Utama/Video/BIG.MP4").exists());
-        assert!(!dest.path().join("Acara Utama/Video/BIG.MP4.autocopy.tmp").exists());
+        assert!(!dest.path().join("Acara Utama/Video/BIG.MP4.cardpull.tmp").exists());
     }
 
     #[test]

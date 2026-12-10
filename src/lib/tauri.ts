@@ -35,14 +35,14 @@ export async function listRemovableDrives(): Promise<DriveInfo[]> {
 
 export async function scanSource(sourcePath: string): Promise<ScanSummary> {
   if (!isTauriEnv()) {
-    throw new Error("Pemindaian folder hanya berjalan di aplikasi desktop Auto Copy.");
+    throw new Error("Pemindaian folder hanya berjalan di aplikasi desktop CardPull.");
   }
   return invoke<ScanSummary>("scan_source", { sourcePath });
 }
 
 export async function buildCopyPlan(request: PlanRequest): Promise<CopyPlan> {
   if (!isTauriEnv()) {
-    throw new Error("Pratinjau salin hanya berjalan di aplikasi desktop Auto Copy.");
+    throw new Error("Pratinjau salin hanya berjalan di aplikasi desktop CardPull.");
   }
   return invoke<CopyPlan>("build_copy_plan", { request });
 }
@@ -52,7 +52,7 @@ export async function startCopy(
   sourceLabel: string
 ): Promise<void> {
   if (!isTauriEnv()) {
-    throw new Error("Proses salin hanya berjalan di aplikasi desktop Auto Copy.");
+    throw new Error("Proses salin hanya berjalan di aplikasi desktop CardPull.");
   }
   return invoke<void>("start_copy", { request, sourceLabel });
 }

@@ -1,6 +1,6 @@
-use autocopy_core::config::default_app_data_dir;
-use autocopy_core::models::ScanSummary;
-use autocopy_core::win_drives::DriveWatcherTracker;
+use cardpull_core::config::default_app_data_dir;
+use cardpull_core::models::ScanSummary;
+use cardpull_core::win_drives::DriveWatcherTracker;
 use std::path::PathBuf;
 use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Mutex};

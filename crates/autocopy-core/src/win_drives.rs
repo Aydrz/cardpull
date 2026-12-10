@@ -134,7 +134,7 @@ mod win_impl {
 
     const DRIVE_REMOVABLE_TYPE: u32 = 2;
     const RUN_SUBKEY: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
-    const APP_RUN_VALUE: &str = "AutoCopy";
+    const APP_RUN_VALUE: &str = "CardPull";
 
     fn to_wide_null(s: &str) -> Vec<u16> {
         OsStr::new(s).encode_wide().chain(std::iter::once(0)).collect()

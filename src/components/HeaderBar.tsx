@@ -49,15 +49,15 @@ export function HeaderBar({
     >
       <div className="flex items-center gap-3">
         <img
-          src="/autocopy-logo.svg"
-          alt="Logo Auto Copy"
+          src="/cardpull-logo.svg"
+          alt="Logo CardPull"
           width={32}
           height={32}
           className="w-8 h-8 rounded-md shrink-0"
         />
         <div className="flex flex-col">
           <h1 className="text-[16px] font-semibold leading-tight m-0">
-            Auto Copy
+            CardPull
           </h1>
           <p
             className="text-xs leading-tight m-0 mt-0.5"
