@@ -1,137 +1,137 @@
 <p align="center">
-  <img src="public/cardpull-logo.svg" alt="Logo CardPull" width="72" height="72" />
+  <img src="public/cardpull-logo.svg" alt="CardPull Logo" width="72" height="72" />
 </p>
 
 <h1 align="center">CardPull</h1>
 
 <p align="center">
-  Aplikasi desktop Windows untuk mendeteksi SD Card dan USB card reader secara otomatis, lalu menyalin foto, berkas RAW, dan video ke folder acara.
+  Windows desktop app that detects SD cards and USB card readers automatically, then copies photos, RAW files, and videos into organized event folders.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-1e6bf1?style=flat-square" alt="Windows 10/11" />
   <img src="https://img.shields.io/badge/Core-Rust-0f172a?style=flat-square" alt="Rust" />
   <img src="https://img.shields.io/badge/Desktop-Tauri%20v2-0f172a?style=flat-square" alt="Tauri v2" />
-  <img src="https://img.shields.io/badge/UI-React%2019%20%2B%20Tailwind%20v4-0f172a?style=flat-square" alt="React 19 dan Tailwind v4" />
-  <img src="https://img.shields.io/badge/Distribusi-Single%20EXE%20(Offline)-15803d?style=flat-square" alt="Single EXE Offline" />
+  <img src="https://img.shields.io/badge/UI-React%2019%20%2B%20Tailwind%20v4-0f172a?style=flat-square" alt="React 19 and Tailwind v4" />
+  <img src="https://img.shields.io/badge/Distribution-Single%20EXE%20(Offline)-15803d?style=flat-square" alt="Single EXE Offline" />
 </p>
 
 <p align="center">
   <a href="https://github.com/Aydrz/cardpull/releases/latest">
-    <img src="https://img.shields.io/badge/Unduh-CardPull.exe%20v1.0.0-1e6bf1?style=for-the-badge" alt="Unduh CardPull.exe v1.0.0" />
+    <img src="https://img.shields.io/badge/Download-CardPull.exe%20v1.0.0-1e6bf1?style=for-the-badge" alt="Download CardPull.exe v1.0.0" />
   </a>
 </p>
 
 ---
 
-## Unduh dan jalankan
+## Download and run
 
-1. Buka halaman [Releases terbaru](https://github.com/Aydrz/cardpull/releases/latest) dan unduh `CardPull.exe` (single-file portable untuk Windows 10/11 x64, tanpa instalasi dan tanpa file DLL tambahan).
-2. Jalankan `CardPull.exe`. Jika Microsoft Defender SmartScreen muncul karena biner belum bertanda tangan sertifikat komersial, pilih **More info** lalu **Run anyway**, atau bangun langsung dari kode sumber di bagian bawah.
-3. Opsional: cocokkan integritas berkas dengan `SHA256SUMS.txt` di halaman rilis melalui PowerShell (`Get-FileHash .\CardPull.exe -Algorithm SHA256`).
+1. Open the [latest release](https://github.com/Aydrz/cardpull/releases/latest) and download `CardPull.exe` (a single portable file for Windows 10/11 x64, with no installer and no extra DLL files).
+2. Run `CardPull.exe`. If Microsoft Defender SmartScreen appears because the binary is not signed with a commercial code-signing certificate, select **More info** and then **Run anyway**, or build directly from source below.
+3. Optional: verify the binary against `SHA256SUMS.txt` on the release page using PowerShell (`Get-FileHash .\CardPull.exe -Algorithm SHA256`).
 
-## Tampilan aplikasi
+## Interface
 
-CardPull berjalan di system tray Windows dan membuka jendela kerja saat kartu memori masuk. Pengaturan tema terang dan gelap serta font `Poppins` dibundel penuh di dalam aplikasi tanpa koneksi internet.
+CardPull stays in the Windows system tray and opens its main window when a memory card is inserted. Light mode, dark mode, and the `Poppins` font files are bundled inside the executable for offline use.
 
-| Mode terang | Mode gelap |
+| Light mode | Dark mode |
 | :---: | :---: |
-| ![Antarmuka CardPull mode terang](docs/screenshots/ui-light.png) | ![Antarmuka CardPull mode gelap](docs/screenshots/ui-dark.png) |
+| ![CardPull light mode interface](docs/screenshots/ui-light.png) | ![CardPull dark mode interface](docs/screenshots/ui-dark.png) |
 
-<sub>Pratinjau antarmuka memakai contoh kartu memori dan folder liputan.</sub>
+<sub>Screenshots show sample memory card media and event folders.</sub>
 
-## Alur kerja
+## Workflow
 
-Saat `CardPull.exe` aktif di system tray, watcher Win32 memantau pesan `WM_DEVICECHANGE` dari sistem operasi sekaligus perubahan media di dalam USB card reader yang sudah tertancap. Begitu kartu terbaca, jendela utama muncul membawa hasil pindai media yang dikelompokkan berdasarkan tanggal modifikasi berkas.
+While `CardPull.exe` runs in the system tray, a Win32 watcher listens for `WM_DEVICECHANGE` events from Windows and polls media state inside already-plugged USB card readers. As soon as a card becomes readable, the main window opens with scanned media grouped by file modification date.
 
 ```mermaid
 flowchart LR
-    A["SD Card / USB Reader masuk"] --> B["Deteksi WM_DEVICECHANGE + poll media"]
-    B --> C["Pindai media dan filter proxy/sidecar"]
-    C --> D["Pilih tanggal, jenis media, nama acara, dan folder tujuan"]
-    D --> E["Tulis ke .cardpull.tmp dan cek SHA-256"]
-    E --> F["Rename ke folder acara (Foto / RAW / Video)"]
-    F --> G["Buka folder hasil atau Lepas Aman"]
+    A["SD Card / USB Reader inserted"] --> B["Detect via WM_DEVICECHANGE + media poll"]
+    B --> C["Scan media and filter proxy/sidecar files"]
+    C --> D["Pick dates, media types, event name, and destination"]
+    D --> E["Write to .cardpull.tmp and verify SHA-256"]
+    E --> F["Rename into event folder (Foto / RAW / Video)"]
+    F --> G["Open output folder or Safe Eject"]
 ```
 
-Secara bawaan, CardPull memilih tanggal liputan terbaru agar rekaman lama yang masih tersimpan di kartu tidak ikut tersalin kecuali dipilih manual.
+By default, CardPull preselects the most recent shooting date so older clips still on the card are not copied unless you check them manually.
 
-## Struktur folder hasil
+## Output folder structure
 
-Hasil salinan ditata berdasarkan nama acara dan kategori media:
+Copied files are sorted by event name and media type into the app's category folders (`Foto`, `RAW`, and `Video`):
 
 ```text
-<Folder Tujuan>/
-  <Nama Acara>/
+<Destination Folder>/
+  <Event Name>/
     Foto/
-    RAW/      <- dibuat jika opsi "Pisahkan RAW" aktif; jika tidak, RAW masuk ke Foto/
+    RAW/      <- created when "Separate RAW" is enabled; otherwise RAW files go into Foto/
     Video/
 ```
 
-Subfolder yang tidak memiliki berkas terpilih tidak akan dibuat. Nama acara yang mengandung karakter ilegal Windows atau nama terlarang seperti `CON`, `PRN`, `AUX`, `NUL`, dan `COM1` dibersihkan otomatis sebelum folder dibuat.
+Empty category folders are not created. Event names containing illegal Windows characters or reserved device names (`CON`, `PRN`, `AUX`, `NUL`, `COM1`, and similar) are sanitized automatically before folder creation.
 
-## Format kamera yang dikenali
+## Supported camera formats
 
-Pemindai di `crates/autocopy-core/src/scanner.rs` mengelompokkan ekstensi tanpa membedakan huruf besar atau kecil:
+The scanner in `crates/autocopy-core/src/scanner.rs` matches extensions case-insensitively:
 
-| Kategori | Jumlah | Ekstensi |
+| Category | Count | Extensions |
 | :--- | :---: | :--- |
-| Foto | 8 | `.jpg`, `.jpeg`, `.png`, `.heic`, `.heif`, `.webp`, `.tif`, `.tiff` |
+| Photo (`Foto`) | 8 | `.jpg`, `.jpeg`, `.png`, `.heic`, `.heif`, `.webp`, `.tif`, `.tiff` |
 | RAW | 11 | `.arw`, `.cr2`, `.cr3`, `.nef`, `.nrw`, `.dng`, `.raf`, `.orf`, `.rw2`, `.pef`, `.srw` |
 | Video | 8 | `.mp4`, `.mov`, `.mts`, `.m2ts`, `.mxf`, `.avi`, `.mkv`, `.3gp` |
 
-Folder proxy dan thumbnail kamera Sony (`PRIVATE/M4ROOT/SUB/`, `PRIVATE/M4ROOT/THMBNL/`), berkas sidecar (`.xml`, `.thm`, `.lrv`), folder tersembunyi (`.thumbnails/`, `._*`), serta berkas sistem Windows (`System Volume Information`, `$RECYCLE.BIN`, `desktop.ini`, `Thumbs.db`) dilewati agar hanya berkas master yang disalin.
+Sony camera proxy and thumbnail directories (`PRIVATE/M4ROOT/SUB/`, `PRIVATE/M4ROOT/THMBNL/`), sidecar files (`.xml`, `.thm`, `.lrv`), hidden folders (`.thumbnails/`, `._*`), and Windows system entries (`System Volume Information`, `$RECYCLE.BIN`, `desktop.ini`, `Thumbs.db`) are skipped so only master files are copied.
 
-## Perlindungan berkas dan kendali perangkat
+## File safety and device controls
 
-| Aspek | Perilaku di aplikasi |
+| Area | Behavior |
 | :--- | :--- |
-| Salin saja | Aplikasi tidak pernah menghapus, memindah (*cut*), atau memformat isi SD Card. |
-| Tulis atomik dan cek SHA-256 | Berkas ditulis dulu ke nama sementara `.cardpull.tmp`, diverifikasi ukuran serta hash SHA-256, baru diganti ke nama akhir. Berkas sementara langsung dibersihkan jika proses dibatalkan di tengah jalan. |
-| Tanpa menimpa berkas lama | Berkas dengan nama dan hash identik di folder tujuan dilewati. Berkas bernama sama dengan isi berbeda otomatis diberi akhiran `_2`, `_3`, dan seterusnya. |
-| Cek ruang disk dan tumpang tindih jalur | Rencana salin menolak folder tujuan yang berada di dalam atau menumpuk folder sumber, lalu menahan tombol salin jika sisa ruang drive tujuan tidak mencukupi. |
-| Lepas aman tanpa hak Admin | Memakai media-level volume IOCTL (`FSCTL_LOCK_VOLUME`, `FSCTL_DISMOUNT_VOLUME`, `IOCTL_STORAGE_EJECT_MEDIA`) agar USB card reader tetap menyala untuk kartu berikutnya, dengan fallback `CM_Request_Device_EjectW` via SetupAPI/CfgMgr32. |
-| System tray dan instance tunggal | Menutup jendela menyembunyikan aplikasi ke tray. Membuka `CardPull.exe` untuk kedua kalinya langsung memfokuskan jendela yang sudah aktif melalui mutex Windows. |
+| Copy only | Never deletes, moves (cuts), or formats files on the SD card. |
+| Atomic writes with SHA-256 verification | Writes each file to a temporary `.cardpull.tmp` path, checks byte size and SHA-256 hash, then renames it to the final filename. Temporary files are removed immediately if a copy is canceled mid-run. |
+| No silent overwrites | Skips destination files with an identical name and SHA-256 hash. Files sharing a name with different contents automatically receive `_2`, `_3`, and subsequent suffixes. |
+| Free-space and path-overlap checks | Blocks destination folders nested inside or overlapping the source drive, and disables copying when the target drive lacks enough free space. |
+| Safe eject without Administrator rights | Uses media-level volume IOCTLs (`FSCTL_LOCK_VOLUME`, `FSCTL_DISMOUNT_VOLUME`, `IOCTL_STORAGE_EJECT_MEDIA`) so USB card readers stay powered for the next card, falling back to `CM_Request_Device_EjectW` via SetupAPI/CfgMgr32. |
+| System tray and single instance | Closing the window minimizes the app to the tray. Launching `CardPull.exe` a second time focuses the existing window via a Windows named mutex. |
 
-## Arsitektur proyek
+## Project architecture
 
 ```text
 cardpull/
   crates/
-    autocopy-core/        Crate cardpull-core (Rust murni): scanner, planner, copier, config, Win32 drives/eject
+    autocopy-core/        Pure Rust crate (cardpull-core): scanner, planner, copier, config, Win32 drives/eject
   src-tauri/
-    src/                  Shell Tauri v2: tray, watcher WM_DEVICECHANGE, state, dan 16 command IPC
-    native/               webview2_loader_shim.c untuk menanam WebView2Loader.dll ke dalam .exe
-    icons/                Ikon aplikasi Windows (.ico dan .png)
+    src/                  Tauri v2 shell: tray, WM_DEVICECHANGE watcher, app state, and 16 IPC commands
+    native/               webview2_loader_shim.c to embed WebView2Loader.dll inside the .exe
+    icons/                Windows application icons (.ico and .png)
   src/
     components/           HeaderBar, SourcePanel, TargetPanel, HistoryDialog, SettingsDialog, Icons
-    lib/                  Bridge IPC Tauri dan formatter ukuran/tanggal/ETA
+    lib/                  Tauri IPC bridge and size/date/ETA formatters
   public/
-    cardpull-logo.svg     Logo vektor aplikasi
-    fonts/                8 berkas font Poppins WOFF2 luring (latin dan latin-ext)
+    cardpull-logo.svg     Vector application logo
+    fonts/                8 offline Poppins WOFF2 font files (latin and latin-ext)
   scripts/
-    generate-icons.mjs    Generator ulang seluruh PNG dan ICO dari logo SVG
+    generate-icons.mjs    Regenerates all PNG and ICO assets from the SVG logo
 ```
 
-Kompilasi rilis menanamkan `WebView2Loader.dll` lewat `src-tauri/build.rs` dan `src-tauri/native/webview2_loader_shim.c`, lalu mengekstraknya saat dijalankan ke `%LOCALAPPDATA%\CardPull\runtime\`. Hasil akhirnya adalah satu berkas `CardPull.exe` (~4,83 MB) tanpa file DLL pendamping di folder yang sama.
+Release builds embed `WebView2Loader.dll` through `src-tauri/build.rs` and `src-tauri/native/webview2_loader_shim.c`, extracting it at runtime to `%LOCALAPPDATA%\CardPull\runtime\`. The build produces a single `CardPull.exe` (~4.83 MB) with no companion DLLs needed in the same directory.
 
-## Data lokal dan argumen CLI
+## Local data and CLI flags
 
-- Konfigurasi disimpan di `%APPDATA%\CardPull\config.json` (maksimal 30 nama acara favorit dan 5 folder tujuan terakhir).
-- Riwayat penyalinan disimpan di `%APPDATA%\CardPull\history.json` (maksimal 50 catatan terbaru).
-- Jalankan `CardPull.exe --minimized` jika ingin aplikasi langsung aktif di system tray tanpa menampilkan jendela utama (dipakai juga oleh opsi mulai otomatis saat masuk Windows).
+- Configuration is stored in `%APPDATA%\CardPull\config.json` (up to 30 favorite event names and 5 recent destination folders).
+- Copy history is stored in `%APPDATA%\CardPull\history.json` (up to 50 most recent records).
+- Pass `CardPull.exe --minimized` to start directly in the system tray without opening the main window (also used by the Windows startup option).
 
-## Membangun dari sumber
+## Build from source
 
-### Prasyarat (Windows x64 GNU)
+### Prerequisites (Windows x64 GNU)
 
-- Rust toolchain target `x86_64-pc-windows-gnu` dan MinGW-W64 `gcc`
-- Node.js 22 dan npm
-- Microsoft Edge WebView2 Runtime (tersedia bawaan di Windows 10/11 modern)
+- Rust toolchain targeting `x86_64-pc-windows-gnu` and MinGW-W64 `gcc`
+- Node.js 22 and npm
+- Microsoft Edge WebView2 Runtime (preinstalled on modern Windows 10/11)
 
-### Kompilasi dan pengujian
+### Compile and test
 
-Jika jalur folder proyek mengandung spasi, arahkan `CARGO_TARGET_DIR` ke folder tanpa spasi agar `windres` pada MinGW berjalan normal:
+If your workspace path contains spaces, point `CARGO_TARGET_DIR` to a path without spaces so MinGW `windres` runs cleanly:
 
 ```powershell
 git clone https://github.com/Aydrz/cardpull.git
@@ -139,17 +139,17 @@ cd cardpull
 
 $env:CARGO_TARGET_DIR = "C:\temp\cardpull-target"
 
-# Pasang dependensi frontend
+# Install frontend dependencies
 npm.cmd install
 
-# Jalankan 22 unit test Rust dan 8 test frontend
+# Run 22 Rust unit tests and 8 frontend tests
 cargo test -p cardpull-core
 npm.cmd test
 
-# Bangun frontend dan kompilasi single executable CardPull.exe
+# Build frontend and compile the single executable CardPull.exe
 npm.cmd run build
 cargo build --release -p cardpull --bin CardPull
 Copy-Item "C:\temp\cardpull-target\release\CardPull.exe" ".\CardPull.exe" -Force
 ```
 
-Untuk memperbarui semua ukuran ikon aplikasi setelah mengubah `src/assets/cardpull-logo.svg`, jalankan `npm.cmd run icons`.
+To regenerate all application icon sizes after editing `src/assets/cardpull-logo.svg`, run `npm.cmd run icons`.
