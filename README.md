@@ -28,6 +28,18 @@
 
 ---
 
+## Promo Video
+
+<p align="center">
+  <a href="https://github.com/Aydrz/cardpull/releases/download/v1.0.0/cardpull-promo.mp4">
+    <img src="docs/media/cardpull-preview.gif" alt="CardPull 25-Second Promo Video Preview" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>Auto-playing animated preview. Click the preview to watch or download the full 1080p HD MP4 with audio (<a href="https://github.com/Aydrz/cardpull/releases/download/v1.0.0/cardpull-promo.mp4">Direct HD MP4</a> | <a href="docs/media/cardpull-promo.mp4">Repository MP4</a>).</sub>
+</p>
+
 ## Download and run
 
 1. Open the [latest release](https://github.com/Aydrz/cardpull/releases/latest) and download `CardPull.exe` (a single portable file for Windows 10/11 x64, with no installer and no extra DLL files).
