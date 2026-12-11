@@ -20,6 +20,10 @@
   <a href="https://github.com/Aydrz/cardpull/releases/latest">
     <img src="https://img.shields.io/badge/Download-CardPull.exe%20v1.0.0-1e6bf1?style=for-the-badge" alt="Download CardPull.exe v1.0.0" />
   </a>
+  &nbsp;
+  <a href="docs/media/cardpull-promo.mp4">
+    <img src="https://img.shields.io/badge/Watch-Promo%20Video%20(25s)-0f172a?style=for-the-badge" alt="Watch CardPull Promo Video" />
+  </a>
 </p>
 
 ---
