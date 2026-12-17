@@ -1,32 +1,41 @@
-<p align="center">
+<div align="center">
+
+<p>
   <img src="public/cardpull-logo.svg" alt="CardPull Logo" width="72" height="72" />
 </p>
 
-<h1 align="center">CardPull</h1>
+<h1>CardPull</h1>
 
-<p align="center">
-  Windows desktop app that detects SD cards and USB card readers automatically, then copies photos, RAW files, and videos into organized event folders.
+<p>
+  <strong>Offline Windows desktop app that detects SD cards and USB readers, then copies photos, RAW files, and videos into event folders.</strong>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-1e6bf1?style=flat-square" alt="Windows 10/11" />
-  <img src="https://img.shields.io/badge/Core-Rust-0f172a?style=flat-square" alt="Rust" />
-  <img src="https://img.shields.io/badge/Desktop-Tauri%20v2-0f172a?style=flat-square" alt="Tauri v2" />
-  <img src="https://img.shields.io/badge/UI-React%2019%20%2B%20Tailwind%20v4-0f172a?style=flat-square" alt="React 19 and Tailwind v4" />
-  <img src="https://img.shields.io/badge/Distribution-Single%20EXE%20(Offline)-15803d?style=flat-square" alt="Single EXE Offline" />
+<p>
+  <a href="https://github.com/Aydrz/cardpull/releases/latest"><img src="https://img.shields.io/badge/Release-v1.0.0-1E6BF1?style=flat-square&logo=github&logoColor=FFFFFF" alt="Release v1.0.0" /></a>
+  <img src="https://img.shields.io/badge/Platform-Windows_10%2F11_x64-0F172A?style=flat-square" alt="Windows 10/11 x64" />
+  <img src="https://img.shields.io/badge/Rust-Tauri_v2-0F172A?style=flat-square&logo=rust&logoColor=FFFFFF" alt="Rust and Tauri v2" />
+  <img src="https://img.shields.io/badge/React-19_%2B_Tailwind_4-0F172A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19 and Tailwind 4" />
+  <img src="https://img.shields.io/badge/Binary-4.83_MB_(0_DLL)-0F172A?style=flat-square" alt="4.83 MB Single EXE" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-15803D?style=flat-square" alt="MIT License" /></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/Aydrz/cardpull/releases/latest">
-    <img src="https://img.shields.io/badge/Download-CardPull.exe%20v1.0.0-1e6bf1?style=for-the-badge" alt="Download CardPull.exe v1.0.0" />
-  </a>
+<p>
+  <a href="https://github.com/Aydrz/cardpull/releases/latest"><img src="https://img.shields.io/badge/Download-CardPull.exe_v1.0.0-1E6BF1?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="Download CardPull.exe v1.0.0" /></a>
   &nbsp;
-  <a href="docs/media/cardpull-promo.mp4">
-    <img src="https://img.shields.io/badge/Watch-Promo%20Video%20(25s)-0f172a?style=for-the-badge" alt="Watch CardPull Promo Video" />
-  </a>
+  <a href="https://github.com/Aydrz/cardpull/releases/download/v1.0.0/cardpull-promo.mp4"><img src="https://img.shields.io/badge/Watch-Promo_Video_(25s)-0F172A?style=for-the-badge" alt="Watch CardPull Promo Video" /></a>
 </p>
 
----
+<p>
+  <a href="#promo-video">Preview</a> &middot;
+  <a href="#download-and-run">Download</a> &middot;
+  <a href="#interface">Interface</a> &middot;
+  <a href="#workflow">Workflow</a> &middot;
+  <a href="#supported-camera-formats">Formats</a> &middot;
+  <a href="#file-safety-and-device-controls">Safety</a> &middot;
+  <a href="#build-from-source">Build</a>
+</p>
+
+</div>
 
 ## Promo Video
 
@@ -169,3 +178,7 @@ Copy-Item "C:\temp\cardpull-target\release\CardPull.exe" ".\CardPull.exe" -Force
 ```
 
 To regenerate all application icon sizes after editing `src/assets/cardpull-logo.svg`, run `npm.cmd run icons`.
+
+## License
+
+Released under the [MIT License](LICENSE).
